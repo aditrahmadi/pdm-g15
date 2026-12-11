@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1120" viewBox="0 0 1400 1120">
+<style>text{font-family:Arial,sans-serif;fill:#182b40;font-size:17px}.title{font-size:30px;font-weight:bold}.head{font-size:22px;font-weight:bold}.small{font-size:15px}.box{fill:#fff;stroke:#8ba1b5;stroke-width:2}.wire{fill:none;stroke:#d57823;stroke-width:8}.gnd{fill:#d6eee6;stroke:#398d74;stroke-width:2}.sw{fill:#fff0c8;stroke:#bd8700;stroke-width:2}.quiet{fill:#e4eafa;stroke:#687bb7;stroke-width:2}</style>
+<rect width="1400" height="1120" fill="#f4f7fb"/>
+<text x="35" y="45" class="title">PDM G15 • 30 A buck-boost placement and four-layer plan</text>
+<text x="35" y="76">Concept only • not to scale • component references belong to your PDM • all layers shown from top</text>
+<rect x="25" y="100" width="1350" height="440" rx="14" class="box"/>
+<text x="45" y="135" class="head">L1 / F.Cu — compact power stage; controller immediately below both half-bridges</text>
+<path d="M60 235 H1330" class="wire"/>
+<rect x="45" y="185" width="165" height="95" class="box"/><text x="58" y="215">Protected VIN</text><text x="58" y="243">C3/C4/C7/C8</text><text x="58" y="265" class="small">bulk capacitors</text>
+<rect x="230" y="185" width="180" height="95" class="box"/><text x="245" y="215">C11–C14 ceramics</text><text x="245" y="243">RSense_IN1</text><text x="245" y="265" class="small">preserve shunt topology</text>
+<rect x="435" y="185" width="135" height="95" class="sw"/><text x="452" y="215">Q3 high-side</text><text x="452" y="245">Q4 low-side</text>
+<rect x="600" y="185" width="170" height="95" class="sw"/><text x="625" y="220">L1 inductor</text><text x="615" y="250" class="small">short PH1 / PH2</text>
+<rect x="800" y="185" width="135" height="95" class="sw"/><text x="812" y="215">Q5 high-side</text><text x="812" y="245">Q6 low-side</text>
+<rect x="960" y="185" width="185" height="95" class="box"/><text x="975" y="215">RSENSE_OUT1</text><text x="975" y="243">C31/34/36/38</text><text x="975" y="265" class="small">local output ceramics</text>
+<rect x="1165" y="185" width="190" height="95" class="box"/><text x="1178" y="215">C24/26/27/28</text><text x="1178" y="243">bulk → eFuses</text><text x="1178" y="265" class="small">R36 remains in path</text>
+<path d="M300 285 V320 H510 V285 M865 285 V320 H1060 V285" fill="none" stroke="#d44646" stroke-width="5"/>
+<text x="265" y="350" class="small">Tight input commutation loop</text><text x="875" y="350" class="small">Tight output commutation loop</text>
+<rect x="535" y="355" width="310" height="105" class="quiet"/><text x="550" y="382">U3 ISL81801 • gates face FETs</text><text x="550" y="410">C29/C30 + D4/D5 at drivers</text><text x="550" y="438">C37 at VDD; C15 at VCC5V</text>
+<text x="55" y="395">GND capacitor pads face low-side sources.</text><text x="55" y="424">Use broad local returns, then ground vias.</text>
+<text x="875" y="395">Sense pairs: Kelvin from shunt pads.</text><text x="875" y="424">Keep away from PH1/PH2 and gates.</text>
+<text x="55" y="495">Quiet side of U3: FB divider, COMP, RT, PLL, SS and IMON RC networks. No power-return current through this area.</text>
+<rect x="25" y="560" width="655" height="225" rx="14" class="box"/><text x="45" y="595" class="head">L2 / In1.Cu — continuous GND reference</text>
+<rect x="45" y="615" width="615" height="95" class="gnd"/><text x="65" y="650">Solid GND under power stage and control routing</text><text x="65" y="680">Many short GND vias at capacitor returns / low-side sources</text>
+<text x="45" y="742">No long slots, rail islands or signal routes cutting this plane.</text><text x="45" y="768" class="small">Controller EPAD connects to quiet ground; PGND has its own local via.</text>
+<rect x="700" y="560" width="675" height="225" rx="14" class="box"/><text x="720" y="595" class="head">L3 / In2.Cu — second continuous GND plane</text>
+<rect x="720" y="615" width="635" height="95" class="gnd"/><text x="740" y="650">Same GND net • return-current and heat spreading</text><text x="740" y="680">Stitch to L2 and outer GND copper with distributed vias</text>
+<text x="720" y="742">Matches the manual's Figure 13 layer strategy.</text><text x="720" y="768" class="small">Do not turn either inner plane into a large PHASE-node plane.</text>
+<rect x="25" y="805" width="1350" height="235" rx="14" class="box"/><text x="45" y="840" class="head">L4 / B.Cu — parallel DC copper and heat spreading, with local quiet routing</text>
+<rect x="45" y="860" width="350" height="95" fill="#f9dfd3" stroke="#b36c48"/><text x="65" y="895">VIN copper, matching top nets</text><text x="65" y="925">Via banks; preserve input shunt boundary</text>
+<rect x="415" y="860" width="560" height="95" class="gnd"/><text x="435" y="895">GND + quiet control area</text><text x="435" y="925">No broad PH1/PH2 heat-spreading pours</text>
+<rect x="995" y="860" width="360" height="95" fill="#f9dfd3" stroke="#b36c48"/><text x="1015" y="895">VOUT copper, matching top nets</text><text x="1015" y="925">Via banks; preserve output shunts</text>
+<text x="45" y="995">Top and bottom DC pours can share current. FET drain thermal vias must connect only to their actual net, never blindly to GND.</text>
+<text x="35" y="1075">Basis: Renesas ISL81801DEMO1Z, pp. 6–7 and Figures 11–15. Adapted placement, not a copied or validated 30 A layout.</text>
+<text x="35" y="1103" class="small">Assumption: 2 oz finished copper on all four layers. Final rail widths, via counts and cooling depend on input minimum, stack-up and temperature limits.</text>
+</svg>

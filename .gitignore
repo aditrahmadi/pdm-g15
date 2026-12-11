@@ -1,0 +1,7 @@
+*.lck
+*.kicad_prl
+*-backups/
+*.bak
+~*
+Thumbs.db
+.DS_Store
